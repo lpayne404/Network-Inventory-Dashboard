@@ -1,0 +1,34 @@
+index.html:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Inventory Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Network Inventory Manager</h1>
+    </header>
+    <main>
+        <section id="inventory">
+        <h2>Inventory List</h2>
+        <!-- Add 5 buttons in main screen sketch -->
+        <button type="button">All</button><button type="button">Endpoints</button><button type="button">Switches</button><button type="button">Routers</button><button type="button">Add/Edit</button>
+        <!-- Placeholder objects here -->
+        <table>
+            <tr>
+                <td>
+                    <img src="icons/pc.jpg" alt="PC Icon" width="100" height="100">
+                    <p>IP: 192.168.0.4/24</p>
+                    <p>Online</p>
+                </td>
+            </tr>
+        </table>
+</body>
+</html>
+
+Basic format written here. Primarily asking AI to create more placeholder objects and check formatting.

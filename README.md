@@ -33,4 +33,4 @@ submit, click
 
 ## Human-Only Feature
 
-Preconfigured list of network devices, and functions for reducing this list into lists of each type of network device (endpoint, switch, router)
+Preconfigured list of network devices (in JS), and functions for reducing this list into lists of each type of network device (endpoint, switch, router)
