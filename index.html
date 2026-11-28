@@ -19,7 +19,8 @@
         <button type="button">Endpoints</button>
         <button type="button">Switches</button>
         <button type="button">Routers</button>
-        <button type="button">Add/Edit</button>
+        <!-- Implement a form to add objects after clicking this button-->
+        <button type="button" id="open-device-dialog" aria-haspopup="dialog">Add/Edit</button>
         <!-- Placeholder objects here -->
         <table>
             <tr>
@@ -65,5 +66,10 @@
         </table>
         </section>
     </main>
+    <dialog id="device-dialog" aria-label="Add or edit a device">
+        <button type="button" id="close-device-dialog" autofocus>Close</button>
+        <!-- Add the device form here. -->
+        
+    </dialog>
 </body>
 </html>

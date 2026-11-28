@@ -10,7 +10,7 @@ The project follows a strict **Human First, AI Later** development process. All 
 
 Before assisting with a feature:
 
-1. Confirm that the developer has written planning comments in `app.js`.
+1. Confirm that the developer has written planning comments in the present working file.
 2. Confirm that the developer has attempted the feature independently.
 3. Confirm that the original attempt has been saved in `human-attempts/`.
 4. Only then provide debugging, explanations, or implementation assistance.
