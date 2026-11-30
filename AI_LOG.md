@@ -93,3 +93,51 @@ Live server testing
 
 ### What I Learned
 You can use dialog tags to make pop up boxes.
+
+### Date & Feature
+2026-11-30 — Add/Edit dialog tab switching
+
+### Human Attempt
+`human-attemps/05.txt` contains the Add and Edit buttons, the Add form, and the planning comment for the second tab. The developer wrote that they made the buttons and were unsure how to switch tabs. The planning comment is also in `index.html`.
+
+### Tool & Mode
+OpenAI Codex, IDE workspace, Default collaboration mode
+
+### Prompt
+> how can i add a second tab to the form so i can implement the edit function for devices. I have the section for adding devices done.
+
+### Assistance Provided
+Provided starter HTML and JavaScript for showing one form at a time in the existing dialog using the `hidden` property. Explained how the developer can test the toggle. Application files were left as written. A chat excerpt is saved in `ai-evidence/05.md`.
+
+### Outcome
+I accepted the starter code it gave me and added comments to explain what it added. The next thing will be finishing the edit form and styling it.
+
+### Verified By
+Live server testing
+
+### What I Learned
+You can use the hidden attribute to tell a browser not to render something. Useful in a case like this where you want to swtich "tabs"
+
+### Date & Feature
+2026-11-30 — Add/Edit form styling
+
+### Human Attempt
+`human-attemps/06.txt` preserves the developer's starter CSS for both forms and the plan to match the dashboard. The developer noted that the HTML forms were complete and ready for styling.
+
+### Tool & Mode
+OpenAI Codex, IDE workspace, Default collaboration mode
+
+### Prompt
+> Forms are complete in HTML. Ready to add styling similar to the rest of the page.
+
+### Assistance Provided
+Updated `style.css` to share dashboard button styles with the dialog and give both forms consistent labels, spacing, full-width fields, checkbox accents, and keyboard focus outlines. The form rules preserve the existing `hidden` behavior. A chat excerpt is saved in `ai-evidence/06.md`.
+
+### Outcome
+Accepted code. It matches the style of the rest of the browser page.
+
+### Verified By
+Live server testing
+
+### What I Learned
+You can use :is() to search for a specific element

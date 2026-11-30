@@ -1,0 +1,148 @@
+/* Cisco-inspired style */
+
+:root {
+    --navy: #09263c;
+    --blue: #006b9e;
+    --cyan: #00bceb;
+    --ink: #18354a;
+    --border: #ccdde7;
+    --surface: #fff;
+    --background: #f1f6fa;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--background);
+}
+
+header {
+    padding: 1.75rem max(1rem, calc((100% - 72rem) / 2));
+    color: var(--surface);
+    background: var(--navy);
+    border-bottom: 4px solid var(--cyan);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 600;
+}
+
+main {
+    width: min(72rem, calc(100% - 2rem));
+    margin: 2rem auto;
+}
+
+#inventory h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.375rem;
+}
+
+#inventory button {
+    margin: 0 0.25rem 0.5rem 0;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--blue);
+    border-radius: 0.375rem;
+    background: var(--surface);
+    color: var(--blue);
+    font: inherit;
+    font-weight: 600;
+}
+
+#inventory button:last-of-type {
+    background: var(--blue);
+    color: var(--surface);
+}
+
+#inventory button:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--surface);
+}
+
+#inventory button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+#inventory table {
+    width: 100%;
+    margin-top: 0.75rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--surface);
+}
+
+#inventory td {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+#inventory img {
+    display: block;
+    width: min(100%, 5rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin-bottom: 0.75rem;
+}
+
+#inventory td p {
+    margin: 0.25rem 0 0;
+}
+
+#inventory td p:first-of-type {
+    font-weight: 600;
+}
+
+#device-dialog {
+    box-sizing: border-box;
+    width: min(30rem, calc(100% - 2rem));
+    min-height: 12rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+#device-dialog::backdrop {
+    background: rgb(9 38 60 / 60%);
+}
+
+@media (max-width: 40rem) {
+    main {
+        margin-block: 1.25rem;
+    }
+
+    #inventory table {
+        table-layout: auto;
+    }
+
+    #inventory td {
+        display: block;
+    }
+
+    #inventory td + td,
+    #inventory tr + tr td:first-child {
+        border-top: 0;
+    }
+}
+
+/* Add similar styling for the two forms */
+#add-device-form {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+#edit-device-form {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+Forms are complete in HTML. Ready to add styling.
