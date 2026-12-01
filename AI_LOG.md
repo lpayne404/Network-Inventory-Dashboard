@@ -141,3 +141,51 @@ Live server testing
 
 ### What I Learned
 You can use :is() to search for a specific element
+
+### Date & Feature
+2026-11-30 — Inventory display layout
+
+### Human Attempt
+`human-attempts/02.txt` preserves the developer's table-based inventory layout and the placeholder planning comment, which is still present in `index.html`. Developer's explanation of the layout change is `human-attemps/07.txt`.
+
+### Tool & Mode
+OpenAI Codex, IDE workspace, Default collaboration mode
+
+### Prompt
+> how can i use flexbox or grid instead of a table for displaying the inventory?
+
+### Assistance Provided
+Explained how to convert the existing inventory cells into a responsive CSS Grid of device cards. Provided a one-card example and identified the table-specific styles to replace. Saved a chat excerpt in `ai-evidence/07.md`.
+
+### Outcome
+Implemented suggested code and shrunk sample size to 3 objects per milestone 2's reccomendations
+
+### Verified By
+Live server testing
+
+### What I Learned
+auto-fit will create as many columns as width available
+
+### Date & Feature
+2026-11-30 — Inventory grid formatting
+
+### Human Attempt
+`human-attempts/08.txt` preserves the developer's CSS after the grid migration and records the remaining formatting issue. The inventory markup and its planning comments are in `index.html`.
+
+### Tool & Mode
+OpenAI Codex, IDE workspace, Default collaboration mode
+
+### Prompt
+> need help fixing old formatting after moving to grid.
+
+### Assistance Provided
+Updated the heading and button selectors to match the current inventory markup, targeted the Add/Edit button by ID, restored icon sizing and paragraph formatting for device cards, and removed obsolete mobile table rules. Saved a chat excerpt in `ai-evidence/08.md`.
+
+### Outcome
+Accepted changes to style.css. Main problem was that the old css was still using #inventory instead of #device-container that it was changed to.
+
+### Verified By
+Live server testing
+
+### What I Learned
+Remember to change the id's in CSS too.

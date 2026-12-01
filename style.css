@@ -36,12 +36,12 @@ main {
     margin: 2rem auto;
 }
 
-#inventory h2 {
+#device-container h2 {
     margin: 0 0 0.75rem;
     font-size: 1.375rem;
 }
 
-#inventory button,
+#device-container button,
 #device-dialog button,
 #device-dialog input[type="submit"] {
     margin: 0 0.25rem 0.5rem 0;
@@ -54,13 +54,13 @@ main {
     font-weight: 600;
 }
 
-#inventory button:last-of-type,
+#open-device-dialog,
 #device-dialog input[type="submit"] {
     background: var(--blue);
     color: var(--surface);
 }
 
-#inventory button:hover,
+#device-container button:hover,
 #device-dialog button:hover,
 #device-dialog input[type="submit"]:hover {
     background: var(--navy);
@@ -68,28 +68,29 @@ main {
     color: var(--surface);
 }
 
-#inventory button:focus-visible,
+#device-container button:focus-visible,
 #device-dialog :is(button, input, select):focus-visible {
     outline: 3px solid var(--blue);
     outline-offset: 3px;
 }
 
-#inventory table {
-    width: 100%;
-    margin-top: 0.75rem;
-    border-collapse: collapse;
-    table-layout: fixed;
-    background: var(--surface);
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
 }
 
-#inventory td {
+.device-grid > li {
     padding: 1rem;
     border: 1px solid var(--border);
-    vertical-align: top;
+    background: var(--surface);
     overflow-wrap: anywhere;
 }
 
-#inventory img {
+.device-grid img {
     display: block;
     width: min(100%, 5rem);
     height: auto;
@@ -98,11 +99,11 @@ main {
     margin-bottom: 0.75rem;
 }
 
-#inventory td p {
+.device-grid > li > p {
     margin: 0.25rem 0 0;
 }
 
-#inventory td p:first-of-type {
+.device-grid > li > p:first-of-type {
     font-weight: 600;
 }
 
@@ -124,19 +125,6 @@ main {
 @media (max-width: 40rem) {
     main {
         margin-block: 1.25rem;
-    }
-
-    #inventory table {
-        table-layout: auto;
-    }
-
-    #inventory td {
-        display: block;
-    }
-
-    #inventory td + td,
-    #inventory tr + tr td:first-child {
-        border-top: 0;
     }
 }
 

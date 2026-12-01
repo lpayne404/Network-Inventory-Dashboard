@@ -21,7 +21,7 @@ Simplifies management of networking devices by having all the information in one
 
 ## Main Screen Sketch
 
-View main_screen_sketch.png
+View `main_screen_sketch.png`
 
 ## Example Object
 
