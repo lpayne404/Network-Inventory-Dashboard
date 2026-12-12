@@ -1,0 +1,131 @@
+// User input will always be read with textContent and not innerHTML
+
+const deviceDialog = document.querySelector("#device-dialog");
+const openDeviceDialog = document.querySelector("#open-device-dialog");
+const closeDeviceDialog = document.querySelector("#close-device-dialog");
+const addForm = document.querySelector("#add-device-form");
+const editForm = document.querySelector("#edit-device-form");
+const endpointsButton = document.querySelector("#endpoints");
+const switchesButton = document.querySelector("#switches");
+const routersButton = document.querySelector("#routers");
+const allButton = document.querySelector("#all");
+let deviceGrid = document.querySelector(".device-grid");
+const addName = document.querySelector("#device-name");
+const addType = document.querySelector("#device-name");
+const addIP = document.querySelector("#ip");
+const addMask = document.querySelector("#mask");
+const addStatus = document.querySelector("#status");
+
+
+// Adding and closing form
+openDeviceDialog.addEventListener("click", () => {
+    deviceDialog.showModal();
+});
+
+closeDeviceDialog.addEventListener("click", () => {
+    deviceDialog.close();
+});
+
+// Switching to edit tab
+document.querySelector("#add").addEventListener("click", () => {
+    addForm.hidden = false;
+    editForm.hidden = true;
+})
+
+// Switching to add tab
+document.querySelector("#edit").addEventListener("click", () => {
+    addForm.hidden = true;
+    editForm.hidden = false;
+})
+
+// Sample devices array (connections will be null for now)
+let devices = [
+    { name: "PC-A", type: "desktop", img: "icons/workstation.png", ip: "192.168.0.2", mask: "255.255.255.0", up: true },
+    { name: "Router-A", type: "router", img: "icons/router.png", ip: "192.168.0.1", mask: "255.255.255.0", up: true },
+    { name: "Switch-A", type: "switch", img: "icons/workgroup-switch.png", ip: "192.168.0.10", mask: "255.255.255.0", up: true }
+]
+
+// Default to viewing all devices
+let active = devices;
+// Render preloaded devices
+render(active);
+
+// Functions for reducing devices array to each device type (Human-Only)
+    // Reduces the main devices array to separate arrays for each device type, which will then be passed to the render function
+    // Inputs: devices array
+    // Changes: creates or edits new arrays separated by device type, passed to render to change display
+
+function devices_to_endpoints(devices) {
+    const endpoints = devices.filter((n) => n.type === "desktop" || n.type === "laptop");
+    return endpoints;
+}
+
+function devices_to_switches(devices) {
+    const switches = devices.filter((n) => n.type === "switch");
+    return switches;
+}
+
+function devices_to_routers(devices) {
+    const routers = devices.filter((n) => n.type === "router");
+    return routers;
+}
+
+//Event listeners for each device button
+allButton.addEventListener("click", () => {
+    active = devices;
+    render(active);
+})
+
+endpointsButton.addEventListener("click", () => {
+    active = devices_to_endpoints(devices);
+    render(active);
+})
+
+switchesButton.addEventListener("click", () => {
+    active = devices_to_switches(devices);
+    render(active);
+})
+
+routersButton.addEventListener("click", () => {
+    active = devices_to_routers(devices);
+    render(active);
+})
+
+
+// Function to process form input to add devices
+    // Adds a new device based on form inputs, then calls render to update the page
+    // Inputs: add form
+    // Changes: devices array, passed to render
+
+addForm.addEventListener("submit", () => {
+    let name = addName.value;
+    let type = addType.value;
+    let ip = addIP.value;
+    let mask = addMask.value;
+    let status = addStatus.checked;
+    console.log(`Adding device: ${name}, ${type}, ${ip}, ${mask}, ${status}`);
+})
+
+// Function to process form input to edit devices
+    // Edit current devices based on form inputs, then calls render to update the page
+    // Inputs: current devices array, edit form
+    // Changes: attributes of an object in the devices array, then calls render to update the page
+
+
+// Render function
+function render(devices) {
+
+    // Clear list
+    deviceGrid.innerHTML = "";
+
+    // Add selected option
+    deviceGrid.innerHTML = active
+        .map((n) => `<li>
+            <img src=${n.img} alt=${n.type} width="100" height="100">
+            <p>Device Name: ${n.name}</p>
+            <p>IP: ${n.ip}</p>
+            <p>Mask: ${n.mask}</p>
+            <p>Online: ${n.up}</p>
+        </li>`)
+        .join("");
+}

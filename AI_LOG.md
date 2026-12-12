@@ -189,3 +189,125 @@ Live server testing
 
 ### What I Learned
 Remember to change the id's in CSS too.
+
+### Date & Feature
+2026-12-12 — Add/Edit form Submit placement
+
+### Human Attempt
+`human-attempts/09.txt` preserves the form markup, including a line break after each Online checkbox. The form planning comments are in `index.html`.
+
+### Tool & Mode
+OpenAI Codex, IDE workspace, chat explanation and direct edit
+
+### Prompt
+> why does submit appear in the same line with the online checkbox
+
+> ok go ahead and add it
+
+### Assistance Provided
+Traced the layout to the CSS rule hiding the form line breaks. After the developer approved the change, added `display: block;` to the shared Submit rule in `style.css` so the button starts on its own line in both forms. Saved the exchange in `ai-evidence/09.md`.
+
+### Outcome
+Accepted code, the submit button now prints on a separate line
+
+### Verified By
+Live server testing
+
+### What I Learned
+CSS rules can also affect line spacing rather than just <br> in HTML
+
+### Date & Feature
+2026-12-12 — Footer placement
+
+### Human Attempt
+`human-attempts/10.txt` preserves the footer planning comment and the empty `footer` rule. The same comment appears in `style.css`.
+
+### Tool & Mode
+OpenAI Codex, IDE workspace, chat explanation
+
+### Prompt
+> how can i make the footer stay at the bottom of the page?
+
+### Assistance Provided
+Suggested adding a viewport minimum height and a column flex layout to `body`, then letting `main` grow to fill unused space above the footer. Recorded the exchange in `ai-evidence/10.md`.
+
+### Outcome
+Modified css file to include suggestions
+
+### Verified By
+Live server testing
+
+### What I Learned
+Minimum height is essential to add to keep things in the correct place.
+
+### Date & Feature
+2026-12-12 — Add/Edit form submit logic
+
+### Human Attempt
+`human-attempts/11.txt` preserves the developer's dialog controls, planning comments, and started submit listeners. The comments describe adding a device or updating an existing device, then refreshing the display.
+
+### Tool & Mode
+OpenAI Codex, IDE chat, pseudocode guidance
+
+### Prompt
+> make me some pseudocode to help me get started on the add and edit form implementation
+
+### Assistance Provided
+Outlined reading form values, creating a device, populating the Edit dropdown, pre-filling fields, and updating the selected device. Explained safe text rendering and refreshing the current view after saving. Saved an excerpt in `ai-evidence/11.md`.
+
+### Outcome
+Started working on implementing form submission
+
+### Verified By
+Live server testing
+
+### What I Learned
+Codex can give pseudocode to help you code things on your own.
+
+### Date & Feature
+2026-12-12 — Add form input review
+
+### Human Attempt
+`human-attempts/11.txt` preserves the original Add/Edit setup and submit-handler plan. The current `app.js` adds field lookups and an initial attempt to read Add form values. A saved path for that newer revision is `human-attemps/12.txt`.
+
+### Tool & Mode
+OpenAI Codex, IDE chat, code review
+
+### Prompt
+> am i on the right track?
+
+### Assistance Provided
+Reviewed the Add form handler and explained how to prevent default submission, read form values and checkbox state, and check the values before saving a device. Saved an excerpt in `ai-evidence/12.md`.
+
+### Outcome
+Code is written but website is nonresponsive
+
+### Verified By
+Website is currently non-reponsive so I will have to fix it in the next prompt.
+
+### What I Learned
+Use .value and .checked to read form input.
+
+### Date & Feature
+2026-12-12 — Add and Edit form debugging and implementation
+
+### Human Attempt
+`human-attempts/13.txt` preserves the Add handler that reads and logs fields and the Edit planning comments. `human-attempts/12.txt` also preserves the initial Edit submit listener. The developer reported that the website was unresponsive.
+
+### Tool & Mode
+OpenAI Codex, IDE workspace, code review and paste-ready implementation
+
+### Prompt
+> the website is unresponsive with the current version. let me know what i need to fix and provide me with the full code for the add and edit forms rather than just pseudocode, so I can annotate it.
+
+### Assistance Provided
+Identified the default Add submission, incorrect device-type selector, missing device save, and incomplete Edit flow. Saved full JavaScript with integration instructions in `ai-evidence/13.md`, including text-only rendering and refreshing the All view after a save. Application files were left for the developer to edit and annotate.
+
+### Outcome
+I think the webpage was just unresponsive because of an live server issue. It is now working again and I implemented all the fixes suggested by Codex. Each function is annotated. One thing it did correctly catch for me is to replace my current render function with one that uses textContent instead of innerHTML
+
+### Verified By
+Live server testing
+
+### What I Learned
+replaceChildren() will clear items in a list. Using textContent instead of InnerHTML is important because InnerHTML can allow code injection!

@@ -16,6 +16,10 @@ body {
     line-height: 1.5;
     color: var(--ink);
     background: var(--background);
+    /* Rules to keep footer near bottom of page */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 header {
@@ -34,6 +38,8 @@ h1 {
 main {
     width: min(72rem, calc(100% - 2rem));
     margin: 2rem auto;
+    /* Rules for footer */
+    flex-grow: 1;
 }
 
 #device-container h2 {
@@ -170,5 +176,6 @@ main {
 }
 
 #device-dialog input[type="submit"] {
+    display: block;
     margin-bottom: 0;
 }
