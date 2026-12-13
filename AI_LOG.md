@@ -311,3 +311,51 @@ Live server testing
 
 ### What I Learned
 replaceChildren() will clear items in a list. Using textContent instead of InnerHTML is important because InnerHTML can allow code injection!
+
+### Date & Feature
+2026-12-13 — IPv4 address validation
+
+### Human Attempt
+`human-attempts/14.txt` contains checkIP with comments planning to trim whitespace and check four parts from 0 through 255, plus an unfinished comparison.
+
+### Tool & Mode
+OpenAI Codex, IDE chat, explanation and code example
+
+### Prompt
+> how can i validate an IPv4 address?
+
+### Assistance Provided
+Explained the placeholder comparison and suggested split, every, a decimal pattern rejecting leading zeros, and a numeric upper bound. Saved examples in `ai-evidence/14.md`. Left app.js unchanged.
+
+### Outcome
+Implemented code suggested and added comments to explain code.
+
+### Verified By
+Live server testing with console.log()
+
+### What I Learned
+You can use .split() to separate a string
+
+### Date & Feature
+2026-12-13 — Add and Edit form validation
+
+### Human Attempt
+`human-attempts/15.txt` contains the submit handlers and validators with comments describing the checks.
+
+### Tool & Mode
+OpenAI Codex, IDE chat, guidance and example
+
+### Prompt
+> so how do i start implementing these input validations into the forms?
+
+### Assistance Provided
+Explained early returns before saving, field feedback, trimming and testing. Saved guidance in `ai-evidence/15.md`. No application changes.
+
+### Outcome
+Implemented suggested code for each check. Each check follows the same pattern. Also made sure to trim user input before appending.
+
+### Verified By
+Live server testing with adding/editing sample devices
+
+### What I Learned
+.focus() will focus the user on a specific input field. return if the check fails so that the rest of the event listener will not run.

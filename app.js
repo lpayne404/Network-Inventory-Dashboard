@@ -142,13 +142,40 @@ function fillEditFields() {
 addForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    // Add new device
+    // Input validation
+    if (!checkIP(addIP.value)) {
+        // If checkIP returns false, send an error message, focus on the field, and abort the rest of the event listener. Same process for the rest of the checks.
+        alert("Please enter a valid IPv4 address.");
+        addIP.focus();
+        return;
+    }
+
+    if (!checkMask(addMask.value)) {
+        alert("Please enter a valid subnet mask.");
+        addMask.focus();
+        return;
+    }
+
+    if (!checkName(addName.value)) {
+        alert("Device name cannot be blank or greater than 64 characters.");
+        addName.focus();
+        return;
+    }
+
+    if (!checkDeviceType(addType.value)) {
+        alert("Please select a valid device type");
+        addType.focus();
+        return;
+
+    }
+
+    // Add new device (Don't forget to trim)
     devices.push({
-        name: addName.value,
+        name: addName.value.trim(),
         type: addType.value,
         img: deviceIcons[addType.value],
-        ip: addIP.value,
-        mask: addMask.value,
+        ip: addIP.value.trim(),
+        mask: addMask.value.trim(),
         up: addStatus.checked
     });
 
@@ -164,18 +191,43 @@ addForm.addEventListener("submit", (event) => {
 editForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    // Prevent if no devices
+    // Return if no device
     const device = devices[devicePicker.selectedIndex];
     if (!device) {
         return;
     }
 
-    // Change device settings
-    device.name = editName.value;
+    // Input validation, follows same pattern as add form
+    if (!checkIP(editIP.value)) {
+        alert("Please enter a valid IPv4 address.");
+        editIP.focus();
+        return;
+    }
+
+    if (!checkMask(editMask.value)) {
+        alert("Please enter a valid subnet mask.");
+        editMask.focus();
+        return;
+    }
+
+    if (!checkName(editName.value)) {
+        alert("Device name cannot be blank or greater than 64 characters.");
+        editName.focus();
+        return;
+    }
+
+    if (!checkDeviceType(editType.value)) {
+        alert("Please select a valid device type.");
+        editType.focus();
+        return;
+    }
+
+    // Change device settings (Don't forget to trim)
+    device.name = editName.value.trim();
     device.type = editType.value;
     device.img = deviceIcons[editType.value];
-    device.ip = editIP.value;
-    device.mask = editMask.value;
+    device.ip = editIP.value.trim();
+    device.mask = editMask.value.trim();
     device.up = editStatus.checked;
 
     // Close form
@@ -221,4 +273,93 @@ function render(devicesToRender) {
         // Add the li to the ul
         deviceGrid.append(card);
     }
+}
+
+
+// Input validation
+
+// List of all valid subnet masks
+const validMasks = [
+    "0.0.0.0",
+    "128.0.0.0",
+    "192.0.0.0",
+    "224.0.0.0",
+    "240.0.0.0",
+    "248.0.0.0",
+    "252.0.0.0",
+    "254.0.0.0",
+    "255.0.0.0",
+    "255.128.0.0",
+    "255.192.0.0",
+    "255.224.0.0",
+    "255.240.0.0",
+    "255.248.0.0",
+    "255.252.0.0",
+    "255.254.0.0",
+    "255.255.0.0",
+    "255.255.128.0",
+    "255.255.192.0",
+    "255.255.224.0",
+    "255.255.240.0",
+    "255.255.248.0",
+    "255.255.252.0",
+    "255.255.254.0",
+    "255.255.255.0",
+    "255.255.255.128",
+    "255.255.255.192",
+    "255.255.255.224",
+    "255.255.255.240",
+    "255.255.255.248",
+    "255.255.255.252",
+    "255.255.255.254",
+    "255.255.255.255"
+]
+
+function checkIP(ipAddress) {
+    // Remove beginning and ending whitespace
+    // Must be in xxx.xxx.xxx.xxx format
+    // xxx can be from 0-255
+    // Split each section into a separate array element
+    const parts = ipAddress.trim().split(".");
+
+    // Check that there are exactly 4 parts and that each part passes validation
+    return parts.length === 4 && parts.every(part =>
+        // Only contains decimal digits with no leading zeroes. Must not exceed 255
+        /^(0|[1-9][0-9]{0,2})$/.test(part) && Number(part) <= 255
+    );
+    
+}
+
+function checkMask(subnetMask) {
+    // Remove beginning and ending whitespace
+    subnetMask = subnetMask.trim();
+    // Must be in xxx.xxx.xxx.xxx format
+    // Can be from /0 to /32
+    return validMasks.includes(subnetMask);
+}
+
+function checkName(deviceName) {
+    // Remove beginning and ending whitespace
+    deviceName = deviceName.trim();
+    // Reject blank names
+    if (deviceName === "") {
+        return false;
+    }
+    // Max length 64 characters
+    if (deviceName.length > 64) {
+        return false;
+    }
+    return true;
+}
+
+const validTypes = [
+    "desktop",
+    "laptop",
+    "switch",
+    "router"
+]
+
+function checkDeviceType(deviceType) {
+    // Must be one of the 4 allowed device types
+    return validTypes.includes(deviceType);
 }

@@ -17,7 +17,7 @@ Simplifies management of networking devices by having all the information in one
  - Sortable GUI for endpoints, switches, and routers
  - Add/Edit Devices
  - Preconfigured list of devices for demonstration purposes
- - Network Topology Mapper
+ - Network Topology Mapper (decided to remove due to time constraints)
 
 ## Main Screen Sketch
 
