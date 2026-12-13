@@ -21,22 +21,18 @@ closeDeviceDialog.addEventListener("click", () => {
     deviceDialog.close();
 });
 
-// Sample devices array (connections will be null for now)
+// Sample devices array
 let devices = [
     { name: "PC-A", type: "desktop", img: "icons/workstation.png", ip: "192.168.0.2", mask: "255.255.255.0", up: true },
     { name: "Router-A", type: "router", img: "icons/router.png", ip: "192.168.0.1", mask: "255.255.255.0", up: true },
     { name: "Switch-A", type: "switch", img: "icons/workgroup-switch.png", ip: "192.168.0.10", mask: "255.255.255.0", up: true }
 ]
 
+// Human-Only start
 // Default to viewing all devices
 let active = devices;
 // Render preloaded devices
 render(active);
-
-// Functions for reducing devices array to each device type (Human-Only)
-    // Reduces the main devices array to separate arrays for each device type, which will then be passed to the render function
-    // Inputs: devices array
-    // Changes: creates or edits new arrays separated by device type, passed to render to change display
 
 function devices_to_endpoints(devices) {
     const endpoints = devices.filter((n) => n.type === "desktop" || n.type === "laptop");
@@ -73,6 +69,8 @@ routersButton.addEventListener("click", () => {
     active = devices_to_routers(devices);
     render(active);
 })
+
+// Human-Only end
 
 // Declaration for forms
 const addName = document.querySelector("#device-name");
@@ -142,28 +140,32 @@ function fillEditFields() {
 addForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    // Select error element and clear any previous messages
+    const error = event.currentTarget.querySelector(".form-error");
+    error.textContent = "";
+
     // Input validation
     if (!checkIP(addIP.value)) {
         // If checkIP returns false, send an error message, focus on the field, and abort the rest of the event listener. Same process for the rest of the checks.
-        alert("Please enter a valid IPv4 address.");
+        error.textContent = "Please enter a valid IPv4 address.";
         addIP.focus();
         return;
     }
 
     if (!checkMask(addMask.value)) {
-        alert("Please enter a valid subnet mask.");
+        error.textContent = "Please enter a valid subnet mask.";
         addMask.focus();
         return;
     }
 
     if (!checkName(addName.value)) {
-        alert("Device name cannot be blank or greater than 64 characters.");
+        error.textContent = "Device name cannot be blank or greater than 64 characters.";
         addName.focus();
         return;
     }
 
     if (!checkDeviceType(addType.value)) {
-        alert("Please select a valid device type");
+        error.textContent = "Please select a valid device type";
         addType.focus();
         return;
 
@@ -191,6 +193,10 @@ addForm.addEventListener("submit", (event) => {
 editForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    // Select error element and clear any previous messages
+    const error = event.currentTarget.querySelector(".form-error");
+    error.textContent = "";
+
     // Return if no device
     const device = devices[devicePicker.selectedIndex];
     if (!device) {
@@ -199,25 +205,25 @@ editForm.addEventListener("submit", (event) => {
 
     // Input validation, follows same pattern as add form
     if (!checkIP(editIP.value)) {
-        alert("Please enter a valid IPv4 address.");
+        error.textContent = "Please enter a valid IPv4 address.";
         editIP.focus();
         return;
     }
 
     if (!checkMask(editMask.value)) {
-        alert("Please enter a valid subnet mask.");
+        error.textContent = "Please enter a valid subnet mask.";
         editMask.focus();
         return;
     }
 
     if (!checkName(editName.value)) {
-        alert("Device name cannot be blank or greater than 64 characters.");
+        error.textContent = "Device name cannot be blank or greater than 64 characters.";
         editName.focus();
         return;
     }
 
     if (!checkDeviceType(editType.value)) {
-        alert("Please select a valid device type.");
+        error.textContent = "Please select a valid device type.";
         editType.focus();
         return;
     }
@@ -241,8 +247,19 @@ function render(devicesToRender) {
     // Clear grid
     deviceGrid.replaceChildren();
 
+    // Leave a message if no devices are found
+    if (devicesToRender.length === 0) {
+        const card = document.createElement("li");
+        const paragraph = document.createElement("p");
+        paragraph.textContent = "No devices found in this category.";
+        card.appendChild(paragraph);
+        deviceGrid.appendChild(card);
+        return;
+    }
+
     // Loop through each device selected
     for (const device of devicesToRender) {
+
         // Create a new li
         const card = document.createElement("li");
         // Create a new img
@@ -253,7 +270,7 @@ function render(devicesToRender) {
         icon.width = 100;
         icon.height = 100;
         // Append the new img to the new li
-        card.append(icon);
+        card.appendChild(icon);
 
         // Create array for device details
         const details = [
@@ -267,11 +284,11 @@ function render(devicesToRender) {
         for (const detail of details) {
             const paragraph = document.createElement("p");
             paragraph.textContent = detail;
-            card.append(paragraph);
+            card.appendChild(paragraph);
         }
 
         // Add the li to the ul
-        deviceGrid.append(card);
+        deviceGrid.appendChild(card);
     }
 }
 

@@ -179,3 +179,10 @@ main {
     display: block;
     margin-bottom: 0;
 }
+
+/* Error message styling */
+.form-error {
+    color: #b00020;
+    font-size: 0.9rem;
+    font-weight: bold;
+}

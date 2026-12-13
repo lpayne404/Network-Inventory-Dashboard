@@ -359,3 +359,27 @@ Live server testing with adding/editing sample devices
 
 ### What I Learned
 .focus() will focus the user on a specific input field. return if the check fails so that the rest of the event listener will not run.
+
+### Date & Feature
+2026-12-13 — Inline Add and Edit validation messages
+
+### Human Attempt
+`human-attempts/16.txt` shows both handlers using alerts, focus and early returns. The developer's comment describes reporting a failed check, focusing the field and stopping submission.
+
+### Tool & Mode
+OpenAI Codex, IDE chat, guidance and example
+
+### Prompt
+> how can i change the error messages to appear on page instead of using alert()?
+
+### Assistance Provided
+Explained how to display and clear messages inside each form using textContent and role="alert". Saved guidance in `ai-evidence/16.md`. No application changes.
+
+### Outcome
+Added a new field in index.html. Added styling in style.css. Added suggested code in app.js. Mainly changing alert() to error.textContent
+
+### Verified By
+Live server testing with sample objects
+
+### What I Learned
+You can use an HTML paragraph to display error messages instead of just using alert().
