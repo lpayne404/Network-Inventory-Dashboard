@@ -10,6 +10,7 @@
     --background: #f1f6fa;
 }
 
+/* Main page styling */
 body {
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -59,7 +60,7 @@ main {
     font: inherit;
     font-weight: 600;
 }
-
+/* Styling for pop-up window */
 #open-device-dialog,
 #device-dialog input[type="submit"] {
     background: var(--blue);
@@ -80,6 +81,7 @@ main {
     outline-offset: 3px;
 }
 
+/* Styling for display grid */
 .device-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));

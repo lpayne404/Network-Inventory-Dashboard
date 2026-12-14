@@ -103,6 +103,7 @@ document.querySelector("#add").addEventListener("click", () => {
 });
 
 document.querySelector("#edit").addEventListener("click", () => {
+    // Reset fields then loop through each device and add them as options in devicePicker
     devicePicker.replaceChildren();
     devices.forEach((device, index) => {
         devicePicker.add(new Option(device.name, String(index)));
@@ -369,6 +370,7 @@ function checkName(deviceName) {
     return true;
 }
 
+// List of valid device types
 const validTypes = [
     "desktop",
     "laptop",

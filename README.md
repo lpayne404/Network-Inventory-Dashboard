@@ -25,12 +25,24 @@ View `main_screen_sketch.png`
 
 ## Example Object
 
-{ name: "RouterA", type: "Router", ip: "192.168.0.1", mask: "255.255.255.0", up: true, connections: ["SwitchA", "RouterB"] }
+{ name: "RouterA", type: "router", img: "icons/router.png" ip: "192.168.0.1", mask: "255.255.255.0", up: true,  }
 
 ## Event Types
 
-submit, click
+submit, click, change
 
 ## Human-Only Feature
 
 Preconfigured list of network devices (in JS), and functions for reducing this list into lists of each type of network device (endpoint, switch, router)
+
+## W3C Errors
+W3C does throw 1 error for line 66, but that is because the options for the select are filled with javascript.
+
+## Security
+
+ - Safe output: User input is always handled with textContent or createElement, never innerHTML.
+ - Validate input: input is validate to check valid IP addresses, subnet masks, names are within length, and correct device type.
+ - No eval or inline handlers: There are none.
+ - No secrets: There are none.
+ - Safe links: No links.
+ - Safe storage: The project doesn't use a persistent storage.
